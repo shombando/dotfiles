@@ -5,8 +5,9 @@ let
 	containers = config.programs.zen-browser.profiles.${userName}.containers;
 	spaces = config.programs.zen-browser.profiles.${userName}.spaces;
 
-	pinnedFolders = {
-		vpsFolder = {
+
+	pins = {
+		"vps" = {
 			container = containers.vps.id;
 			workspace = spaces."😎".id;
 			isGroup = true;
@@ -16,61 +17,46 @@ let
       pins = {
         "uptime" = {
           container = containers.vps.id;
-          workspace = spaces."😎".id;
-          folderParentid =pinnedFolders.vpsFolder.id;
           url = "https://status.shom.dev";
           position = 101;
         };
         "ntfy" = {
           container = containers.vps.id;
-          workspace = spaces."😎".id;
-          folderParentid =pinnedFolders.vpsFolder.id;
           url = "https://ntfy.shom.dev";
           position = 102;
         };
         "umami" = {
           container = containers.vps.id;
-          workspace = spaces."😎".id;
-          folderParentid =pinnedFolders.vpsFolder.id;
           url = "https://umami.shom.dev";
           position = 103;
         };
         "miniflux" = {
           container = containers.vps.id;
-          workspace = spaces."😎".id;
-          folderParentid =pinnedFolders.vpsFolder.id;
           url = "https://reader.shom.dev";
           position = 104;
         };
 			};
 		};
-		localFolder = {
+		"local" = {
 			container = containers.local.id;
 			workspace = spaces."😎".id;
 			isGroup = true;
 			isFolderCollapsed = true;
 			editedTitle = true;
 			position = 200;
-			pin = {
+			pins = {
 		    "syncthing" = {
 			    container = containers.local.id;
-			    workspace = spaces."😎".id;
-			    folderParentid =pinnedFolders.localFolder.id;
 			    url = "http://127.0.0.1:8384/";
 			    position = 201;
 		    };
 		    "immich" = {
 			    container = containers.local.id;
-			    workspace = spaces."😎".id;
-			    folderParentid =pinnedFolders.localFolder.id;
 			    url = "http://127.0.0.1:2283/";
 			    position = 202;
 		    };
 			};
 		};
-	};
-
-	pins = {
 		"mail" = {
 			container = containers.proton.id;
 			workspace = spaces."🔒".id;
@@ -135,8 +121,8 @@ let
 			container = containers.fedi.id;
 			workspace = spaces."😎".id;
 			url = "https://social.shom.dev";
-			position = 904;
-		};
+      position = 904;
+    };
 	};
 in {
 	programs.zen-browser.profiles.${userName} = {
