@@ -25,6 +25,7 @@ let
 				template = "https://qwant.com";
 				params = [
 					{ name = "q"; value = "{searchTerms}"; }
+					{ name = "llm"; value = "0"; }
 				];
 			}];
 			definedAliases = [ "@q" ];
