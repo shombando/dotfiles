@@ -11,6 +11,7 @@ let
     cp	 = "xcp";
     vi	 = "nvim";
     neofetch = "fastfetch";
+    list = "lstr -GgadL=1 --icons"; # --dirs-first --natural-sort not released yet
 
 		#Photos
 		#needs imagemagick's montage installed and /etc/imagemagick*/policy.xml's domain.disk.value changed (to 8GB)
@@ -44,10 +45,11 @@ in {
 		curl
 		dua
 		eza
+		fastfetch
 		htop
 		inxi
 		jq
-		fastfetch
+		lstr #need to use direct from github due to lack of release
 		neovim
 		ripgrep
 		spaceship-prompt
@@ -91,6 +93,16 @@ bindkey '^[OB' history-substring-search-down
 source ${pkgs.spaceship-prompt}/lib/spaceship-prompt/spaceship.zsh
 autoload -U promptinit; promptinit
 
+# The following lines were added by compinstall
+
+zstyle ':completion:*' completer _complete _ignored
+zstyle ':completion:*' max-errors 2
+zstyle :compinstall filename '/home/shom/.config/.compinstall'
+
+autoload -Uz compinit
+compinit
+# End of lines added by compinstall
+
 # Add nix to path on non-NixOS
 if [ -e /home/shom/.nix-profile/etc/profile.d/nix.sh ]; then . /home/shom/.nix-profile/etc/profile.d/nix.sh; fi
 
@@ -102,6 +114,20 @@ export SSH_AUTH_SOCK
 mkcd() {
   mkdir -p "$1"
   cd "$1"
+}
+
+# A function to visually change directories with lstr
+lcd() {
+    # Run lstr and capture the selected path into a variable.
+    # The TUI will draw on stderr, and the final path will be on stdout.
+    local selected_dir
+    selected_dir='$(lstr interactive -Ga --icons --expand-level=1' # --dirs-first --natural-sort not released yet
+
+    # If the user selected a path (and didn't just quit), `cd` into it.
+    # Check if the selection is a directory.
+    if [[ -n '$selected_dir' && -d '$selected_dir' ]]; then
+        cd '$selected_dir'
+    fi
 }
 '';
 
