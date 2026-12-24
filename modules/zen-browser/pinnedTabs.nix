@@ -12,26 +12,27 @@ let
 			workspace = spaces."😎".id;
 			isGroup = true;
 			isFolderCollapsed = true;
+      folderIcon = "chrome://browser/skin/zen-icons/selectable/cloud.svg";
 			editedTitle = true;
 			position = 100;
       pins = {
         "uptime" = {
-          container = containers.vps.id;
+			    container = containers.vps.id;
           url = "https://status.shom.dev";
           position = 101;
         };
         "ntfy" = {
-          container = containers.vps.id;
+			    container = containers.vps.id;
           url = "https://ntfy.shom.dev";
           position = 102;
         };
         "umami" = {
-          container = containers.vps.id;
+			    container = containers.vps.id;
           url = "https://umami.shom.dev";
           position = 103;
         };
         "miniflux" = {
-          container = containers.vps.id;
+			    container = containers.vps.id;
           url = "https://reader.shom.dev";
           position = 104;
         };
@@ -42,6 +43,7 @@ let
 			workspace = spaces."😎".id;
 			isGroup = true;
 			isFolderCollapsed = true;
+      folderIcon = "chrome://browser/skin/zen-icons/selectable/layers.svg";
 			editedTitle = true;
 			position = 200;
 			pins = {
@@ -56,72 +58,94 @@ let
 			    position = 202;
 		    };
 			};
-		};
-		"mail" = {
-			container = containers.proton.id;
+    };
+    "apps" = {
+      container = containers.fedi.id;
+      workspace = spaces."😎".id;
+      isGroup = true;
+      isFolderCollapsed = false;
+      folderIcon = "chrome://browser/skin/zen-icons/selectable/planet.svg";
+      editedTitle = true;
+      position = 900;
+      pins = {
+        "tidal" = {
+          container = containers.tidal.id;
+          url = "https://tidal.com";
+          position = 900;
+        };
+        "readeck" = {
+          container = containers.vps.id;
+          url = "https://readeck.shom.dev";
+          position = 901;
+        };
+        "forgejo" = {
+          container = containers.vps.id;
+          url = "https://git.shom.dev";
+          position = 902;
+        };
+        "gts" = {
+          container = containers.fedi.id;
+          url = "https://gts.shom.dev/settings";
+          position = 903;
+        };
+        "phanpy" = {
+          container = containers.fedi.id;
+          url = "https://social.shom.dev";
+          position = 904;
+        };
+      };
+    };
+    "proton" = {
+      container = containers.proton.id;
 			workspace = spaces."🔒".id;
-			url = "https://mail.proton.me/u/0/inbox";
-			position = 101;
-		};
-		"calendar" = {
-			container = containers.proton.id;
-			workspace = spaces."🔒".id;
-			url = "https://calendar.proton.me/u/0/";
-			position = 102;
-		};
-		"drive" = {
-			container = containers.proton.id;
-			workspace = spaces."🔒".id;
-			url = "https://drive.proton.me/u/0/";
-			position = 103;
-		};
-		"gmail" = {
-			container = containers.google.id;
+      isGroup = true;
+      isFolderCollapsed = false;
+      folderIcon = "chrome://browser/skin/zen-icons/selectable/nuclear.svg";
+      editedTitle = true;
+      position = 100;
+      pins = {
+		    "mail" = {
+			    container = containers.proton.id;
+			    url = "https://mail.proton.me/u/0/inbox";
+			    position = 101;
+		    };
+		    "calendar" = {
+			    container = containers.proton.id;
+			    url = "https://calendar.proton.me/u/0/";
+			    position = 102;
+		    };
+		    "drive" = {
+			    container = containers.proton.id;
+			    url = "https://drive.proton.me/u/0/";
+			    position = 103;
+		    };
+      };
+    };
+    "google" = {
+      container = containers.google.id;
 			workspace = spaces."💩".id;
-			url = "https://mail.google.com";
-			position = 100;
-		};
-		"voice" = {
-			container = containers.google.id;
-			workspace = spaces."💩".id;
-			url = "https://voice.google.com/u/0/messages";
-			position = 101;
-		};
-		"youtube" = {
-			container = containers.google.id;
-			workspace = spaces."💩".id;
-			url = "https://youtube.com";
-			position = 102;
-		};
-		"tidal" = {
-			container = containers.tidal.id;
-			workspace = spaces."😎".id;
-			url = "https://tidal.com";
-			position = 900;
-		};
-		"readeck" = {
-			container = containers.vps.id;
-			workspace = spaces."😎".id;
-			url = "https://readeck.shom.dev";
-			position = 901;
-		};
-		"forgejo" = {
-			container = containers.vps.id;
-			workspace = spaces."😎".id;
-			url = "https://git.shom.dev";
-			position = 902;
-		};
-		"gts" = {
-			container = containers.fedi.id;
-			workspace = spaces."😎".id;
-			url = "https://gts.shom.dev/settings";
-			position = 903;
-		};
-		"phanpy" = {
-			container = containers.fedi.id;
-			workspace = spaces."😎".id;
-			url = "https://social.shom.dev";
-      position = 904;
+      isGroup = true;
+      folderIcon = "chrome://browser/skin/zen-icons/selectable/trash.svg";
+      isFolderCollapsed = false;
+      editedTitle = true;
+      position = 100;
+      pins = {
+		    "gmail" = {
+			    container = containers.google.id;
+			    url = "https://mail.google.com";
+			    position = 100;
+		    };
+		    "voice" = {
+			    container = containers.google.id;
+			    url = "https://voice.google.com/u/0/messages";
+			    position = 101;
+		    };
+		    "youtube" = {
+			    container = containers.google.id;
+			    url = "https://youtube.com";
+			    position = 102;
+		    };
+      };
     };
 	};
 in {
