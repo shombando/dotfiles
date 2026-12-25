@@ -3,11 +3,18 @@
     alacritty
   ];
 
-  programs.alacritty = {
+  programs.alacritty =
+    let
+      theme = "catppuccin_mocha";
+    in {
     enable = true;
     package = pkgs.alacritty;
-    theme = "catppuccin_mocha";
+    # set theme in settings directly due to bug up-stream (import vs general.import) 
+    theme = null;
     settings = {
+      import = [
+        "${pkgs.alacritty-theme}/share/alacritty-theme/${theme}.toml"
+      ];
       window = {
         decorations = "none";
         dynamic_padding = true;
